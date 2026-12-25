@@ -1,0 +1,1128 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#TAG APPARELS CODE™ — Your Style. Your TAG. | CRM & Storefront</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            tagRed: '#D91A2A',
+            tagRedDark: '#B31220',
+            tagBlack: '#111111',
+            tagMaroon: '#7A1C33',
+            tagOlive: '#4A5D3F',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .brand-ribbon {
+      background: linear-gradient(135deg, #111111 0%, #111111 45%, #D91A2A 45%, #D91A2A 100%);
+    }
+    .brush-banner {
+      background: #111111;
+      box-shadow: 0 10px 25px -5px rgba(17, 17, 17, 0.25);
+    }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-tagBlack font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Brand Accent Ribbon -->
+  <div class="h-2 w-full brand-ribbon"></div>
+
+  <!-- Non-intrusive Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-tagBlack text-white px-4 py-3 shadow-2xl border-l-4 border-tagRed flex items-center gap-3">
+    <span id="toast-icon" class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tagRed text-xs font-bold">✓</span>
+    <p id="toast-text" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-bold text-tagBlack">Confirm Action</h3>
+      <p id="confirm-modal-msg" class="text-sm text-slate-600 mt-2">Are you sure you want to proceed?</p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-tagRed text-white hover:bg-tagRedDark transition cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: LOGIN & CUSTOMER SELF-REGISTRATION
+       ===================================================================== -->
+  <main id="auth-view" class="flex-1 flex flex-col justify-between">
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Left Brand Showcase -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-block">
+            <div class="flex items-baseline gap-1">
+              <span class="font-display font-black italic text-5xl sm:text-6xl tracking-tight text-tagRed">#</span>
+              <span class="font-display font-black italic text-5xl sm:text-6xl tracking-tight text-tagBlack">TAG</span>
+              <span class="text-xs font-bold text-tagBlack align-top ml-0.5">TM</span>
+            </div>
+            <div class="font-display font-extrabold text-lg sm:text-xl tracking-[0.42em] text-tagBlack mt-1 pl-1">
+              APPARELS CODE
+            </div>
+            <svg class="w-full max-w-sm h-4 mt-1" viewBox="0 0 320 16" fill="none">
+              <path d="M2 13C95 2 225 2 318 11" stroke="#D91A2A" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <p class="mt-2 text-xl sm:text-2xl italic font-semibold text-tagBlack">
+              Your Style. Your <span class="font-display font-black text-tagRed not-italic">TAG.</span>
+            </p>
+          </div>
+
+          <p class="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
+            Welcome to the official <strong class="text-tagBlack">#TAG APPARELS CODE™</strong> Customer & Inventory Portal. Shop curated Men's, Women's, Kids', and Ethnic collections with live product photos, or sign in as Admin to upload apparel photos, manage stock, control customer access, and export Excel reports.
+          </p>
+
+          <!-- 4 Category Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="h-14 rounded-xl bg-tagOlive/10 flex items-center justify-center text-tagOlive mb-2">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M8 3h8l4 4-3 3-2-2v13H9V8L7 10 4 7l4-4z"/><path d="M12 3v5"/>
+                </svg>
+              </div>
+              <div class="bg-tagBlack text-white text-[10px] font-bold tracking-wider uppercase text-center py-1.5 rounded-lg">Men's Wear</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="h-14 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-600 mb-2">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 3h6l2 5-2 2 2 11H7l2-11-2-2 2-5z"/><path d="M10 3l2 3 2-3"/>
+                </svg>
+              </div>
+              <div class="bg-tagBlack text-white text-[10px] font-bold tracking-wider uppercase text-center py-1.5 rounded-lg">Women's Wear</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="h-14 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-600 mb-2">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M7 4h10l3 3-2.5 2.5L16 8v12H8V8L6.5 9.5 4 7l3-3z"/><circle cx="12" cy="13" r="2.2"/>
+                </svg>
+              </div>
+              <div class="bg-tagBlack text-white text-[10px] font-bold tracking-wider uppercase text-center py-1.5 rounded-lg">Kids' Wear</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="h-14 rounded-xl bg-tagMaroon/10 flex items-center justify-center text-tagMaroon mb-2">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 3h6l1 5 4 13H4L8 8l1-5z"/><path d="M8 9h8"/>
+                </svg>
+              </div>
+              <div class="bg-tagBlack text-white text-[10px] font-bold tracking-wider uppercase text-center py-1.5 rounded-lg">Ethnic Wear</div>
+            </div>
+          </div>
+
+          <!-- 4 Brand Value Pillars -->
+          <div class="brush-banner rounded-2xl p-4 sm:p-5 text-white grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="flex flex-col items-center text-center">
+              <svg class="w-6 h-6 text-white mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 22 9 12 22 2 9 12 2"/><line x1="2" y1="9" x2="22" y2="9"/>
+              </svg>
+              <span class="text-xs font-semibold leading-tight">Premium<br/>Quality</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <svg class="w-6 h-6 text-white mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 6a2 2 0 1 0-2-2"/><path d="M12 6v2l-9 7h18l-9-7"/>
+              </svg>
+              <span class="text-xs font-semibold leading-tight">Trendy<br/>Styles</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <svg class="w-6 h-6 text-white mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/>
+              </svg>
+              <span class="text-xs font-semibold leading-tight">Ultimate<br/>Comfort</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <svg class="w-6 h-6 text-white mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span class="text-xs font-semibold leading-tight">Great<br/>Value</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Auth Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+            <div class="text-center mb-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-tagRed/10 text-tagRed text-xs font-bold uppercase tracking-wider">Portal Access</span>
+              <h2 class="text-2xl font-extrabold text-tagBlack mt-2">Welcome Back</h2>
+              <p class="text-xs text-slate-500 mt-1">Sign in for role-based dashboard or create a new customer account</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-6">
+              <button type="button" id="tab-login" class="py-2.5 px-3 rounded-lg text-sm font-bold bg-tagBlack text-white transition cursor-pointer">Sign In</button>
+              <button type="button" id="tab-register" class="py-2.5 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-tagBlack transition cursor-pointer">Create Account</button>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+              <div>
+                <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+                <input type="text" id="login-username" placeholder="Enter username" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+                <input type="password" id="login-password" placeholder="Enter password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-tagRed hover:bg-tagRedDark text-white font-bold text-sm shadow-lg shadow-tagRed/25 transition cursor-pointer">
+                Sign In to #TAG APPARELS CODE
+              </button>
+            </form>
+
+            <form id="register-form" class="space-y-4 hidden">
+              <div>
+                <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
+                <input type="text" id="reg-name" placeholder="e.g. Aarav Sharma" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="reg-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Choose Username</label>
+                <input type="text" id="reg-username" placeholder="e.g. aarav26" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Create Password</label>
+                <input type="password" id="reg-password" placeholder="Minimum 4 characters" minlength="4" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-tagBlack hover:bg-neutral-800 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+                Create Customer Account
+              </button>
+            </form>
+
+            <p id="auth-feedback" class="mt-4 text-center text-xs font-semibold text-tagRed min-h-[18px]"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center">
+      <p class="font-display font-bold text-xs sm:text-sm tracking-[0.28em] text-tagBlack uppercase">— FASHION FOR EVERY YOU —</p>
+      <div class="w-32 h-1 bg-tagRed mx-auto mt-1.5 rounded-full"></div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: CUSTOMER STOREFRONT & ORDER HISTORY VIEW
+       ===================================================================== -->
+  <section id="customer-view" class="hidden flex-1 flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-baseline leading-none">
+            <span class="font-display font-black italic text-2xl text-tagRed">#</span>
+            <span class="font-display font-black italic text-2xl text-tagBlack">TAG</span>
+            <span class="font-display font-extrabold text-xs tracking-[0.25em] text-tagBlack ml-1.5">APPARELS CODE</span>
+          </div>
+          <span id="customer-welcome-badge" class="inline-block mt-1 text-xs font-semibold text-slate-600">Welcome, Customer</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-export="my_orders" class="px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+            Download My History (Excel .csv)
+          </button>
+          <button type="button" id="customer-logout-btn" class="px-3.5 py-2.5 rounded-xl bg-tagBlack hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+      <!-- Category Pills -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Filter Collection</span>
+          <h2 class="text-lg font-extrabold text-tagBlack">Your Style. Your <span class="text-tagRed">TAG.</span></h2>
+        </div>
+        <div id="customer-category-pills" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-tagRed text-white transition cursor-pointer">All</button>
+          <button type="button" data-cat="Men's Wear" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Men's Wear</button>
+          <button type="button" data-cat="Women's Wear" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Women's Wear</button>
+          <button type="button" data-cat="Kids' Wear" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Kids' Wear</button>
+          <button type="button" data-cat="Ethnic Wear" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Ethnic Wear</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Selector + Photo Preview Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-tagBlack">Select & Buy Product</h3>
+            <p class="text-xs text-slate-500">Pick any item from the dropdown or click a lookbook photo below</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-tagRed/10 text-tagRed text-xs font-bold">Live Inventory Sync</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+            <div>
+              <label for="customer-product-dropdown" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Available Apparel Dropdown</label>
+              <select id="customer-product-dropdown" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-semibold text-tagBlack focus:outline-none focus:border-tagRed"></select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-4">
+                <label for="customer-buy-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Quantity</label>
+                <input type="number" id="customer-buy-qty" value="1" min="1" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold text-center focus:outline-none focus:border-tagRed" />
+              </div>
+              <div class="sm:col-span-8">
+                <button type="button" id="customer-purchase-btn" class="w-full py-3.5 px-5 rounded-xl bg-tagRed hover:bg-tagRedDark disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-tagRed/20 transition cursor-pointer">
+                  Purchase Now
+                </button>
+              </div>
+            </div>
+            <p id="customer-buy-msg" class="text-xs font-semibold text-emerald-700 min-h-[18px]"></p>
+          </div>
+
+          <!-- Selected Product Photo Preview -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <img id="preview-photo" src="" alt="Selected apparel photo"
+                class="w-24 h-28 rounded-xl object-cover border border-slate-200 bg-white shrink-0 shadow-xs" />
+              <div class="min-w-0 flex-1">
+                <span id="preview-cat-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-tagBlack text-white text-[10px] font-bold uppercase tracking-wider">CATEGORY</span>
+                <h4 id="preview-prod-name" class="text-base font-extrabold text-tagBlack mt-1 leading-snug">Select an item</h4>
+                <p id="preview-unit-price" class="text-lg font-black text-tagRed mt-1">₹0</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+              <span id="preview-stock-label" class="font-semibold text-slate-600">Available Stock: 0</span>
+              <span id="preview-order-total" class="text-sm font-extrabold text-tagBlack">Order Total: ₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lookbook Catalog Cards with Photos -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-extrabold text-tagBlack">#TAG APPARELS Lookbook (Click any photo card to select)</h3>
+          <span id="catalog-count-label" class="text-xs font-semibold text-slate-500">0 items</span>
+        </div>
+        <div id="customer-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- My Purchase History with Thumbnails -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-tagBlack">My Purchase History</h3>
+            <p class="text-xs text-slate-500">Complete log of everything you have purchased from #TAG APPARELS CODE</p>
+          </div>
+          <span id="customer-total-spent-pill" class="px-4 py-1.5 rounded-full bg-tagBlack text-white text-xs sm:text-sm font-bold">Total Spent: ₹0</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl">Order ID</th>
+                <th class="py-3 px-4">Photo</th>
+                <th class="py-3 px-4">Product Purchased</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Qty</th>
+                <th class="py-3 px-4">Unit Price</th>
+                <th class="py-3 px-4">Total Paid</th>
+                <th class="py-3 px-4 rounded-tr-xl">Date & Time</th>
+              </tr>
+            </thead>
+            <tbody id="customer-history-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: ADMIN CONTROL PANEL VIEW
+       ===================================================================== -->
+  <section id="admin-view" class="hidden flex-1 flex flex-col">
+    <header class="bg-tagBlack text-white border-b border-neutral-800 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-baseline leading-none">
+            <span class="font-display font-black italic text-2xl text-tagRed">#</span>
+            <span class="font-display font-black italic text-2xl text-white">TAG</span>
+            <span class="font-display font-extrabold text-xs tracking-[0.25em] text-slate-300 ml-1.5">ADMIN CRM</span>
+          </div>
+          <span id="admin-welcome-badge" class="inline-block mt-1 text-xs font-medium text-slate-400">Admin Control Panel</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-export="orders" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Export Orders (Excel)</button>
+          <button type="button" data-export="products" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Export Inventory (Excel)</button>
+          <button type="button" data-export="users" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Export Users (Excel)</button>
+          <button type="button" id="admin-logout-btn" class="px-3.5 py-2 rounded-xl bg-tagRed hover:bg-tagRedDark text-white text-xs font-bold transition cursor-pointer">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Revenue</span>
+          <p id="admin-kpi-revenue" class="text-2xl sm:text-3xl font-black text-tagBlack mt-1">₹0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Orders</span>
+          <p id="admin-kpi-orders" class="text-2xl sm:text-3xl font-black text-tagRed mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Apparel Items Listed</span>
+          <p id="admin-kpi-products" class="text-2xl sm:text-3xl font-black text-tagBlack mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Accounts</span>
+          <p id="admin-kpi-users" class="text-2xl sm:text-3xl font-black text-tagMaroon mt-1">0</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Inventory Form + Photo Uploader + Table -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="admin-prod-form-heading" class="text-lg font-extrabold text-tagBlack">Add / Edit Apparel Product</h3>
+            <span class="text-xs font-bold text-tagRed uppercase">Photo + Inventory</span>
+          </div>
+
+          <form id="admin-product-form" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+            <input type="hidden" id="admin-edit-prod-id" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="admin-prod-name" class="block text-xs font-bold text-slate-600 mb-1">Apparel Name</label>
+                <input type="text" id="admin-prod-name" placeholder="e.g. Classic Olive Polo T-Shirt" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="admin-prod-cat" class="block text-xs font-bold text-slate-600 mb-1">Category</label>
+                <select id="admin-prod-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed">
+                  <option value="Men's Wear">Men's Wear</option>
+                  <option value="Women's Wear">Women's Wear</option>
+                  <option value="Kids' Wear">Kids' Wear</option>
+                  <option value="Ethnic Wear">Ethnic Wear</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="admin-prod-price" class="block text-xs font-bold text-slate-600 mb-1">Price (₹)</label>
+                <input type="number" id="admin-prod-price" placeholder="1199" min="1" step="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="admin-prod-stock" class="block text-xs font-bold text-slate-600 mb-1">Stock Quantity</label>
+                <input type="number" id="admin-prod-stock" placeholder="20" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+            </div>
+
+            <!-- Photo Upload + URL + Live Preview -->
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 space-y-3">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <img id="admin-photo-preview" src="" alt="Product preview" class="w-20 h-24 rounded-xl object-cover border border-slate-200 bg-slate-100 shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <div>
+                    <label for="admin-prod-photo-file" class="block text-xs font-bold text-slate-700 mb-1">Upload Product Photo (Auto-Compressed)</label>
+                    <input type="file" id="admin-prod-photo-file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-tagBlack file:text-white hover:file:bg-neutral-800 cursor-pointer" />
+                  </div>
+                  <div>
+                    <label for="admin-prod-photo-url" class="block text-xs font-bold text-slate-700 mb-1">Or Paste Image URL (Optional)</label>
+                    <input type="url" id="admin-prod-photo-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-tagRed" />
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span id="admin-photo-status">Using category apparel artwork unless uploaded</span>
+                <button type="button" id="admin-use-preset-photo-btn" class="font-bold text-tagRed hover:underline cursor-pointer">Use Category Preset Photo</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-tagRed hover:bg-tagRedDark text-white text-xs font-bold transition cursor-pointer">Save Apparel Item</button>
+              <button type="button" id="admin-prod-clear-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer">Reset Form</button>
+              <button type="button" id="admin-prod-delete-btn" class="hidden px-4 py-2.5 rounded-xl bg-tagBlack hover:bg-neutral-800 text-white text-xs font-bold transition cursor-pointer">Delete This Item</button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Photo</th>
+                  <th class="py-2.5 px-3">Product</th>
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3">Price</th>
+                  <th class="py-2.5 px-3">Stock</th>
+                  <th class="py-2.5 px-3 rounded-tr-lg">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Account Creation + Users Table -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-extrabold text-tagBlack">Create New Account</h3>
+            <span class="text-xs font-bold text-slate-500 uppercase">User Admin</span>
+          </div>
+          <form id="admin-create-user-form" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+            <div>
+              <label for="admin-new-name" class="block text-xs font-bold text-slate-600 mb-1">Full Name</label>
+              <input type="text" id="admin-new-name" placeholder="Full Name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="admin-new-username" class="block text-xs font-bold text-slate-600 mb-1">Username</label>
+                <input type="text" id="admin-new-username" placeholder="Username" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+              <div>
+                <label for="admin-new-password" class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+                <input type="password" id="admin-new-password" placeholder="Password" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed" />
+              </div>
+            </div>
+            <div>
+              <label for="admin-new-role" class="block text-xs font-bold text-slate-600 mb-1">Account Role</label>
+              <select id="admin-new-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-tagRed">
+                <option value="customer">Customer</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-tagBlack hover:bg-neutral-800 text-white text-xs font-bold transition cursor-pointer">Create User Account</button>
+          </form>
+
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Registered Accounts</h4>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Name</th>
+                  <th class="py-2.5 px-3">Username</th>
+                  <th class="py-2.5 px-3">Role</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3 rounded-tr-lg">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Orders Table with Photos -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-tagBlack">Master Customer Purchase Monitor</h3>
+            <p class="text-xs text-slate-500">Live log of all orders placed across #TAG APPARELS</p>
+          </div>
+          <button type="button" data-export="orders" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">Download Orders Excel (.csv)</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <th class="py-3 px-4 rounded-tl-xl">Order ID</th>
+                <th class="py-3 px-4">Photo</th>
+                <th class="py-3 px-4">Customer</th>
+                <th class="py-3 px-4">Product</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Qty</th>
+                <th class="py-3 px-4">Total Paid</th>
+                <th class="py-3 px-4 rounded-tr-xl">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. SVG ARTWORK PRESETS (Self-contained data URIs for instant photos)
+      // =========================================================================
+      function makeApparelDataUri(label, bgHex, accentHex, tagText) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+          <rect width="360" height="420" rx="24" fill="${bgHex}"/>
+          <rect x="20" y="20" width="320" height="380" rx="18" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.3"/>
+          <circle cx="180" cy="145" r="78" fill="${accentHex}" fill-opacity="0.9"/>
+          <path d="M128 118h104l26 30-22 22-16-16v86h-88v-86l-16 16-22-22 26-30z" fill="#ffffff"/>
+          <rect x="36" y="274" width="288" height="96" rx="14" fill="#111111" fill-opacity="0.82"/>
+          <text x="180" y="312" text-anchor="middle" fill="#D91A2A" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-style="italic" font-size="22">#TAG APPARELS CODE</text>
+          <text x="180" y="344" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16">${label}</text>
+          <text x="180" y="364" text-anchor="middle" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="11">${tagText}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      const PRESET_PHOTOS = {
+        "Men's Wear": makeApparelDataUri("Men's Wear", "#4A5D3F", "#111111", "POLO & DENIM"),
+        "Women's Wear": makeApparelDataUri("Women's Wear", "#9D174D", "#111111", "KURTI & DRESS"),
+        "Kids' Wear": makeApparelDataUri("Kids' Wear", "#D97706", "#111111", "FUN & COMFORT"),
+        "Ethnic Wear": makeApparelDataUri("Ethnic Wear", "#7A1C33", "#D91A2A", "FESTIVE COUTURE")
+      };
+
+      // =========================================================================
+      // 2. SEED DATA
+      // =========================================================================
+      const SEED_USERS = [
+        { id: 1, name: "Store Admin", username: "admin", password: "admin123", role: "admin", blocked: false },
+        { id: 2, name: "Riya Verma", username: "customer", password: "cust123", role: "customer", blocked: false }
+      ];
+
+      const SEED_PRODUCTS = [
+        { id: 101, name: "Classic Olive Polo T-Shirt", category: "Men's Wear", price: 1199, stock: 20, photo: PRESET_PHOTOS["Men's Wear"] },
+        { id: 102, name: "Navy Pique Polo & Casual Shirt Combo", category: "Men's Wear", price: 2199, stock: 12, photo: PRESET_PHOTOS["Men's Wear"] },
+        { id: 103, name: "Indigo Denim Jacket", category: "Men's Wear", price: 2499, stock: 10, photo: PRESET_PHOTOS["Men's Wear"] },
+        { id: 104, name: "Blush Pink Embroidered Kurti Set", category: "Women's Wear", price: 1899, stock: 15, photo: PRESET_PHOTOS["Women's Wear"] },
+        { id: 105, name: "Floral Bow Fit & Flare Dress", category: "Women's Wear", price: 1499, stock: 18, photo: PRESET_PHOTOS["Women's Wear"] },
+        { id: 106, name: "Yellow Bear Graphic Tee & Shorts Set", category: "Kids' Wear", price: 899, stock: 25, photo: PRESET_PHOTOS["Kids' Wear"] },
+        { id: 107, name: "Dream Big Denim Jacket & Tee Set", category: "Kids' Wear", price: 1299, stock: 14, photo: PRESET_PHOTOS["Kids' Wear"] },
+        { id: 108, name: "Royal Maroon Zari Embroidered Anarkali Gown", category: "Ethnic Wear", price: 3999, stock: 8, photo: PRESET_PHOTOS["Ethnic Wear"] },
+        { id: 109, name: "Festive Maroon Sequined Kurta Dupatta Set", category: "Ethnic Wear", price: 2799, stock: 10, photo: PRESET_PHOTOS["Ethnic Wear"] }
+      ];
+
+      const SEED_ORDERS = [
+        {
+          orderId: "TAG-1001",
+          customerUsername: "customer",
+          customerName: "Riya Verma",
+          productId: 104,
+          productName: "Blush Pink Embroidered Kurti Set",
+          category: "Women's Wear",
+          photo: PRESET_PHOTOS["Women's Wear"],
+          qty: 1,
+          unitPrice: 1899,
+          total: 1899,
+          timestamp: new Date().toLocaleString("en-IN")
+        }
+      ];
+
+      // =========================================================================
+      // 3. SAFE STORAGE LAYER & APP STATE
+      // =========================================================================
+      const memoryStorage = {};
+      function safeGet(key) {
+        try { const v = window.localStorage.getItem(key); if (v !== null) return v; } catch (_) {}
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+      function safeSet(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (_) {}
+        memoryStorage[key] = value;
+      }
+      function safeRemove(key) {
+        try { window.localStorage.removeItem(key); } catch (_) {}
+        delete memoryStorage[key];
+      }
+      function loadCollection(key, fallback) {
+        try {
+          const raw = safeGet(key);
+          if (!raw) {
+            safeSet(key, JSON.stringify(fallback));
+            return JSON.parse(JSON.stringify(fallback));
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(fallback));
+        } catch (_) {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      let users = loadCollection("tag_apparels_users_v2", SEED_USERS).map((u) => ({
+        ...u,
+        blocked: Boolean(u.blocked)
+      }));
+      let products = loadCollection("tag_apparels_products_v2", SEED_PRODUCTS);
+      let orders = loadCollection("tag_apparels_orders_v2", SEED_ORDERS);
+      let currentUser = (() => {
+        try { const raw = safeGet("tag_apparels_session_v2"); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+      })();
+      let selectedCategoryFilter = "All";
+      let draftPhotoDataUrl = "";
+
+      function persistAll() {
+        safeSet("tag_apparels_users_v2", JSON.stringify(users));
+        safeSet("tag_apparels_products_v2", JSON.stringify(products));
+        safeSet("tag_apparels_orders_v2", JSON.stringify(orders));
+      }
+
+      function refreshCurrentUserSession(blockedMessage = "Your account has been blocked by Admin.") {
+        if (!currentUser) return true;
+        const latest = users.find(
+          (u) => u.id === currentUser.id || u.username.toLowerCase() === String(currentUser.username).toLowerCase()
+        );
+        if (!latest) {
+          currentUser = null;
+          safeRemove("tag_apparels_session_v2");
+          renderCurrentRoute();
+          showToast("Session ended. Please sign in again.", true);
+          return false;
+        }
+        if (latest.blocked && latest.role !== "admin") {
+          currentUser = null;
+          safeRemove("tag_apparels_session_v2");
+          renderCurrentRoute();
+          $("auth-feedback").textContent = blockedMessage;
+          showToast(blockedMessage, true);
+          return false;
+        }
+        currentUser = { ...latest };
+        safeSet("tag_apparels_session_v2", JSON.stringify(currentUser));
+        return true;
+      }
+
+      // =========================================================================
+      // 4. HELPERS & IMAGE COMPRESSION
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+
+      function getProductPhoto(item) {
+        if (item && typeof item.photo === "string" && item.photo.trim()) return item.photo.trim();
+        return PRESET_PHOTOS[item?.category] || PRESET_PHOTOS["Men's Wear"];
+      }
+
+      function compressImageFile(file, maxSide = 520, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width > height) {
+                  height = Math.round((height * maxSide) / width);
+                  width = maxSide;
+                } else {
+                  width = Math.round((width * maxSide) / height);
+                  height = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const b = $("toast-banner");
+        $("toast-text").textContent = msg;
+        $("toast-icon").textContent = isError ? "!" : "✓";
+        $("toast-icon").className = `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isError ? "bg-amber-500 text-black" : "bg-tagRed text-white"}`;
+        b.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => b.classList.add("hidden"), 3200);
+      }
+
+      function askConfirmation(msg, onConfirm) {
+        const modal = $("confirm-modal");
+        $("confirm-modal-msg").textContent = msg;
+        modal.classList.remove("hidden");
+        const cleanup = () => {
+          modal.classList.add("hidden");
+          $("confirm-ok-btn").onclick = null;
+          $("confirm-cancel-btn").onclick = null;
+        };
+        $("confirm-cancel-btn").onclick = cleanup;
+        $("confirm-ok-btn").onclick = () => {
+          cleanup();
+          onConfirm();
+        };
+      }
+
+      // =========================================================================
+      // 5. AUTH & ROUTING
+      // =========================================================================
+      function switchAuthTab(tab) {
+        $("auth-feedback").textContent = "";
+        const isLogin = tab === "login";
+        $("tab-login").className = isLogin
+          ? "py-2.5 px-3 rounded-lg text-sm font-bold bg-tagBlack text-white transition cursor-pointer"
+          : "py-2.5 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-tagBlack transition cursor-pointer";
+        $("tab-register").className = !isLogin
+          ? "py-2.5 px-3 rounded-lg text-sm font-bold bg-tagBlack text-white transition cursor-pointer"
+          : "py-2.5 px-3 rounded-lg text-sm font-bold text-slate-600 hover:text-tagBlack transition cursor-pointer";
+        $("login-form").classList.toggle("hidden", !isLogin);
+        $("register-form").classList.toggle("hidden", isLogin);
+      }
+
+      function renderCurrentRoute() {
+        $("auth-view").classList.add("hidden");
+        $("customer-view").classList.add("hidden");
+        $("admin-view").classList.add("hidden");
+
+        if (!currentUser) {
+          $("auth-view").classList.remove("hidden");
+          return;
+        }
+        if (currentUser.role === "admin") {
+          $("admin-view").classList.remove("hidden");
+          $("admin-welcome-badge").textContent = `Logged in as Admin: ${currentUser.name} (@${currentUser.username})`;
+          syncAdminPhotoPreview();
+          renderAdminPanel();
+        } else {
+          $("customer-view").classList.remove("hidden");
+          $("customer-welcome-badge").textContent = `Welcome, ${currentUser.name} (@${currentUser.username})`;
+          renderCustomerStorefront();
+        }
+      }
+
+      $("tab-login").addEventListener("click", () => switchAuthTab("login"));
+      $("tab-register").addEventListener("click", () => switchAuthTab("register"));
+
+      $("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = $("login-username").value.trim().toLowerCase();
+        const p = $("login-password").value;
+        const found = users.find((x) => x.username.toLowerCase() === u && x.password === p);
+        if (!found) {
+          $("auth-feedback").textContent = "Invalid username or password.";
+          return;
+        }
+        if (found.blocked && found.role !== "admin") {
+          $("auth-feedback").textContent = "Your account has been blocked by Admin. Contact support.";
+          showToast("Access denied: Account is blocked.", true);
+          return;
+        }
+        currentUser = { ...found };
+        safeSet("tag_apparels_session_v2", JSON.stringify(currentUser));
+        $("login-form").reset();
+        $("auth-feedback").textContent = "";
+        showToast(`Welcome to #TAG APPARELS CODE, ${currentUser.name}!`);
+        renderCurrentRoute();
+      });
+
+      $("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("reg-name").value.trim();
+        const username = $("reg-username").value.trim().toLowerCase();
+        const password = $("reg-password").value;
+        if (users.some((x) => x.username.toLowerCase() === username)) {
+          $("auth-feedback").textContent = "Username already taken.";
+          return;
+        }
+        users.push({ id: Date.now(), name, username, password, role: "customer", blocked: false });
+        persistAll();
+        $("register-form").reset();
+        switchAuthTab("login");
+        $("login-username").value = username;
+        $("auth-feedback").textContent = "Account created! Please sign in.";
+        showToast("Customer account created!");
+      });
+
+      const handleLogout = () => {
+        currentUser = null;
+        safeRemove("tag_apparels_session_v2");
+        selectedCategoryFilter = "All";
+        renderCurrentRoute();
+        showToast("Signed out.");
+      };
+      $("customer-logout-btn").addEventListener("click", handleLogout);
+      $("admin-logout-btn").addEventListener("click", handleLogout);
+
+      // =========================================================================
+      // 6. CUSTOMER STOREFRONT
+      // =========================================================================
+      function getFilteredProducts() {
+        return selectedCategoryFilter === "All" ? products : products.filter((p) => p.category === selectedCategoryFilter);
+      }
+
+      function updateCustomerPreviewCard() {
+        const dropdown = $("customer-product-dropdown");
+        const qtyInput = $("customer-buy-qty");
+        const buyBtn = $("customer-purchase-btn");
+        const prod = products.find((p) => p.id === Number(dropdown.value));
+
+        if (!prod) {
+          $("preview-photo").src = PRESET_PHOTOS["Men's Wear"];
+          $("preview-cat-badge").textContent = "NO SELECTION";
+          $("preview-prod-name").textContent = "No apparel item available";
+          $("preview-unit-price").textContent = "₹0";
+          $("preview-stock-label").textContent = "Available Stock: 0";
+          $("preview-order-total").textContent = "Order Total: ₹0";
+          buyBtn.disabled = true;
+          qtyInput.disabled = true;
+          return;
+        }
+
+        $("preview-photo").src = getProductPhoto(prod);
+        $("preview-cat-badge").textContent = prod.category;
+        $("preview-prod-name").textContent = prod.name;
+        $("preview-unit-price").textContent = `${formatINR(prod.price)} / piece`;
+
+        const out = prod.stock <= 0;
+        qtyInput.disabled = out;
+        buyBtn.disabled = out;
+        buyBtn.textContent = out ? "Out of Stock" : "Purchase Now";
+
+        if (!out) {
+          qtyInput.max = String(prod.stock);
+          if (Number(qtyInput.value) > prod.stock) qtyInput.value = String(prod.stock);
+          if (Number(qtyInput.value) < 1 || isNaN(Number(qtyInput.value))) qtyInput.value = "1";
+        }
+        const qty = out ? 0 : Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        $("preview-stock-label").textContent = out ? "Status: Out of Stock" : `Available Stock: ${prod.stock} pieces`;
+        $("preview-order-total").textContent = `Order Total: ${formatINR(prod.price * qty)}`;
+      }
+
+      function renderCustomerStorefront(preserveId = null) {
+        if (!currentUser) return;
+        document.querySelectorAll(".cat-pill").forEach((btn) => {
+          const active = btn.getAttribute("data-cat") === selectedCategoryFilter;
+          btn.className = active
+            ? "cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-tagRed text-white transition cursor-pointer"
+            : "cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+        });
+
+        const filtered = getFilteredProducts();
+        const dropdown = $("customer-product-dropdown");
+        const currentSel = preserveId || Number(dropdown.value);
+
+        dropdown.innerHTML = filtered.length
+          ? filtered.map((p) => `<option value="${p.id}">[${escapeHtml(p.category)}] ${escapeHtml(p.name)} — ${formatINR(p.price)} (${p.stock > 0 ? p.stock + " in stock" : "Out of Stock"})</option>`).join("")
+          : `<option value="">No items in this category</option>`;
+        if (filtered.some((p) => p.id === currentSel)) dropdown.value = String(currentSel);
+        updateCustomerPreviewCard();
+
+        $("catalog-count-label").textContent = `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+        $("customer-catalog-grid").innerHTML = filtered.length
+          ? filtered.map((p) => {
+              const out = p.stock <= 0;
+              return `
+                <div data-select-prod="${p.id}" class="group rounded-2xl border border-slate-200 hover:border-tagRed bg-slate-50/70 hover:bg-white overflow-hidden transition cursor-pointer flex flex-col">
+                  <div class="relative h-48 bg-slate-100 overflow-hidden">
+                    <img src="${escapeHtml(getProductPhoto(p))}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-tagBlack/85 text-white text-[10px] font-bold uppercase tracking-wider">${escapeHtml(p.category)}</span>
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between">
+                    <h4 class="text-sm font-bold text-tagBlack group-hover:text-tagRed transition">${escapeHtml(p.name)}</h4>
+                    <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between">
+                      <span class="text-base font-black text-tagBlack">${formatINR(p.price)}</span>
+                      <span class="text-xs font-semibold ${out ? "text-tagRed" : "text-slate-600"}">${out ? "Sold Out" : `${p.stock} left`}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="col-span-full py-10 text-center text-sm text-slate-400">No products found in this category.</div>`;
+
+        const mine = orders.filter((o) => o.customerUsername === currentUser.username);
+        const spent = mine.reduce((sum, o) => sum + Number(o.total || 0), 0);
+        $("customer-total-spent-pill").textContent = `Total Spent: ${formatINR(spent)}`;
+
+        const tbody = $("customer-history-tbody");
+        if (!mine.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-slate-400 text-sm">You have not purchased any #TAG APPARELS CODE items yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = mine.slice().reverse().map((o) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-tagBlack">${escapeHtml(o.orderId)}</td>
+            <td class="py-3 px-4"><img src="${escapeHtml(getProductPhoto(o))}" alt="${escapeHtml(o.productName)}" class="w-11 h-12 rounded-lg object-cover border border-slate-200" /></td>
+            <td class="py-3 px-4 font-semibold text-tagBlack">${escapeHtml(o.productName)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(o.category || "Apparel")}</td>
+            <td class="py-3 px-4 font-semibold">${o.qty}</td>
+            <td class="py-3 px-4 text-slate-600">${formatINR(o.unitPrice)}</td>
+            <td class="py-3 px-4 font-extrabold text-tagRed">${formatINR(o.total)}</td>
+            <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(o.timestamp)}</td>
+          </tr>
+        `).join("");
+      }
+
+      $("customer-category-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-pill");
+        if (!btn) return;
+        selectedCategoryFilter = btn.getAttribute("data-cat");
+        $("customer-buy-msg").textContent = "";
+        renderCustomerStorefront();
+      });
+
+      $("customer-product-dropdown").addEventListener("change", () => {
+        $("customer-buy-msg").textContent = "";
+        updateCustomerPreviewCard();
+      });
+      $("customer-buy-qty").addEventListener("input", updateCustomerPreviewCard);
+
+      $("customer-catalog-grid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-select-prod]");
+        if (!card) return;
+        $("customer-product-dropdown").value = card.getAttribute("data-select-prod");
+        $("customer-buy-qty").value = "1";
+        $("customer-buy-msg").textContent = "";
+        updateCustomerPreviewCard();
+        $("customer-product-dropdown").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      $("customer-purchase-btn").addEventListener("click", () => {
+        if (!refreshCurrentUserSession()) return;
+        const prod = products.find((p) => p.id === Number($("customer-product-dropdown").value));
+        const qty = parseInt($("customer-buy-qty").value, 10);
+        if (!prod || prod.stock <= 0) {
+          showToast("This item is out of stock.", true);
+          return;
+        }
+        if (isNaN(qty) || qty < 1 || qty > prod.stock) {
+          showToast(`Enter a quantity between 1 and ${prod.stock}.`, true);
+          return;
+        }
+
+        prod.stock -= qty;
+        const newOrder = {
+          orderId: `TAG-${1000 + orders.length + 1}`,
+          customerUsername: currentUser.username,
+          customerName: currentUser.name,
+          productId: prod.id,
+          productName: prod.name,
+          category: prod.category,
+          photo: getProductPhoto(prod),
+          qty,
+          unitPrice: prod.price,
+          total: prod.price * qty,
+          timestamp: new Date().toLocaleString("en-IN")
+        };
+        orders.push(newOrder);
+        persistAll();
+        $("customer-buy-qty").value = "1";
+        renderCustomerStorefront(prod.id);
+        $("customer-buy-msg").textContent = `Order ${newOrder.orderId} confirmed: ${qty} × ${prod.name} (${formatINR(newOrder.total)})`;
+        showToast(`Purchased ${qty} × ${prod.name}!`);
+      });
+
+      // =========================================================================
+      // 7. ADMIN PHOTO UPLOADER & PANEL
+      // =========================================================================
+      function syncAdminPhotoPreview() {
+        const urlVal = $("admin-prod-photo-url").value.trim();
+        const catVal = $("admin-prod-cat").value;
+        const src = draftPhotoDataUrl || urlVal || PRESET_PHOTOS[catVal] || PRESET_PHOTOS["Men's Wear"];
+        $("admin-photo-preview").src = src;
+        if (draftPhotoDataUrl) {
+          $("admin-photo-status").textContent = "Uploaded custom photo ready (auto-compressed)";
+        } else if (urlVal) {
+          $("admin-photo-status").textContent = "Using custom photo URL";
+        } else {
+          $("admin-photo-status").textContent = `Using ${catVal} preset photo`;
+        }
+      }
+
+      $("admin-prod-photo-file").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          draftPhotoDataUrl = await compressImageFile(file);
+          $("admin-prod-photo-url").value = "";
+          syncAdminPhotoPreview();
+          showToast("Product photo uploaded & compressed!");
+        } catch (_) {
+          showToast("Could not read image file. Try another photo.", true);
+        }
+      });
+
+      $("admin-prod-photo-url").addEventListener("input", () => {
+        if ($("admin-prod-photo-url").value.trim()) draftPhotoDataUrl = "";
+        syncAdminPhotoPreview();
+      });
+
+      $("admin-prod-cat").addEventListener("change", syncAdminPhotoPreview);
+
+      $("admin-use-preset-photo-btn").addEventListener("click", () => {
+        draftPhotoDataUrl = "";
+        $("admin-prod-photo-file").value = "";
+        $("admin-prod-photo-url").value = "";
+        syncAdminPhotoPreview();
+      });
+
+      function resetAdminProductForm() {
+        $("admin-edit-prod-id").value = "";
+        $("admin-prod-form-heading").textContent = "Add / Edit Apparel Product";
+        $("admin-product-form").reset();
+        $("admin-prod-delete-btn").classList.add("hidden");
+        draftPhotoDataUrl = "";
+        syncAdminPhotoPreview();
+      }
+
+      function deleteProductById(prodId) {
+        const prod = products.find((p) => p.id === prodId);
+        if (!prod) return;
+        askConfirmation(`Delete "${prod.name}" from inventory?`, () => {
+          products = products.filter((p) => p.id !== prodId);
+          persistAll();
+          if (Number($("admin-edit-prod-id").value) === prodId) {
+            resetAdminProductForm();
+          }
+          renderAdminPanel();
+          showToast(`Deleted "${prod.name}" from inventory.`);
+        });
+      }
+
+      function renderAdminPanel() {
+        const rev = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+        $("admin-kpi-revenue").textContent = formatINR(rev);
+        $("admin-kpi-orders").textContent = String(orders.length);
+        $("admin-kpi-products").textContent = String(products.length);
+        $("admin-kpi-users").textContent = String(users.length);
+
+        $("admin-inventory-tbody").innerHTML = products.length
+          ? products.map((p) => `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3"><img src="${escapeHtml(getProductPhoto(p))}" alt="${escapeHtml(p.name)}" class="w-11 h-12 rounded-lg object-cover border border-slate-200" /></td>
+                <td class="py-2.5 px-3 font-semibold text-tagBlack">${escapeHtml(p.name)}</td>
+                <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(p.category)}</td>
+                <td class="py-2.5 px-3 font-bold text-tagBlack">${formatINR(p.price)}</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.stock > 5 ? "bg-emerald-100 text-emerald-800" : p.stock > 0 ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-800"}">${p.stock}</span></td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-edit-prod="${p.id}" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-tagBlack text-xs font-bold transition cursor-pointer">Edit</button>
+                    <button type="button" data-del-prod="${p.id}" class="px-2.5 py-1 rounded-lg bg-tagRed hover:bg-tagRedDark text-white text-xs font-bold transition cursor-pointer">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="6" class="py-6 px-3 text-center text-slate-400">No products in inventory. Add your first item above.</td></tr>`;
+
+        $("admin-users-tbody").innerHTML = users.map((u) => {
+          const isProtectedAdmin = u.role === "admin" || u.username.toLowerCase() === "admin" || (currentUser && u.id === currentUser.id);
+          const isBlocked = Boolean(u.blocked) && !isProtectedAdmin;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-tagBlack">${escapeHtml(u.name)}</td>
+              <td class="py-2.5 px-3 text-slate-600">@${escapeHtml(u.username)}</td>
+              <td class="py-2.5 px-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${u.role === "admin" ? "bg-tagBlack text-white" : "bg-tagRed/15 text-tagRed"}">${escapeHtml(u.role)}</span>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${isBlocked ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}">${isBlocked ? "Blocked" : "Active"}</span>
+              </td>
+              <td class="py-2.5 px-3">
+                ${isProtectedAdmin
+                  ? `<span class="text-[11px] font-semibold text-slate-400">Protected</span>`
+                  : `<button type="button" data-toggle-block="${u.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${isBlocked ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-tagRed hover:b
